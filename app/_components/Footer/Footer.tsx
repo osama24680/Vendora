@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { CreditCard, Mail, MapPin, Phone } from "lucide-react";
+import { contact } from "@/lib/contact";
 import CurrentYear from "./CurrentYear";
 import Logo from "../Logo/Logo";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  TwitterIcon,
-  YoutubeIcon,
-} from "./SocialIcons";
+import { FacebookIcon, InstagramIcon } from "./SocialIcons";
 
 const columns = [
   {
@@ -52,12 +48,9 @@ const columns = [
   },
 ];
 
-// TODO: replace "#" with the real social accounts
 const socials = [
-  { label: "Facebook", href: "#", Icon: FacebookIcon },
-  { label: "Twitter", href: "#", Icon: TwitterIcon },
-  { label: "Instagram", href: "#", Icon: InstagramIcon },
-  { label: "YouTube", href: "#", Icon: YoutubeIcon },
+  { label: "Facebook", href: contact.facebook, Icon: FacebookIcon },
+  { label: "Instagram", href: contact.instagram, Icon: InstagramIcon },
 ];
 
 const payments = ["Visa", "Mastercard", "PayPal"];
@@ -83,25 +76,29 @@ const Footer = () => {
 
           <div className="grid gap-3 sm:grid-cols-3">
             <a
-              href="tel:+18001234567"
+              href={contact.phoneHref}
               className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
             >
               <Phone className="mb-3 size-4 text-primary-400" />
               <span className="block text-xs text-gray-400">Call us</span>
-              <span className="text-sm font-semibold">+1 (800) 123-4567</span>
+              <span className="text-sm font-semibold" dir="ltr">
+                {contact.phoneDisplay}
+              </span>
             </a>
             <a
-              href="mailto:hello@vendora.shop"
-              className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
+              href={contact.emailHref}
+              className="group min-w-0 rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
             >
               <Mail className="mb-3 size-4 text-primary-400" />
               <span className="block text-xs text-gray-400">Email</span>
-              <span className="text-sm font-semibold">hello@vendora.shop</span>
+              <span className="block truncate text-sm font-semibold">
+                {contact.email}
+              </span>
             </a>
             <div className="rounded-2xl border border-white/10 p-4">
               <MapPin className="mb-3 size-4 text-primary-400" />
               <span className="block text-xs text-gray-400">Visit</span>
-              <span className="text-sm font-semibold">Cairo, Egypt</span>
+              <span className="text-sm font-semibold">{contact.city}</span>
             </div>
           </div>
         </div>
@@ -138,7 +135,9 @@ const Footer = () => {
                 <a
                   key={label}
                   href={href}
-                  aria-label={label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Vendora on ${label}`}
                   className="flex size-10 items-center justify-center rounded-xl border border-white/10 text-gray-400 transition-all duration-300 hover:border-primary-500 hover:bg-primary-500 hover:text-white motion-safe:hover:-translate-y-1 [&>svg]:size-4"
                 >
                   <Icon />

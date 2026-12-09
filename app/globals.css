@@ -166,6 +166,62 @@
       radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
     background-size: auto, auto, 22px 22px;
   }
+
+  /* Long-form text on the help and legal pages (InfoPage) */
+  .info-prose {
+    color: var(--color-gray-600);
+    line-height: 1.75;
+  }
+  .info-prose > * + * {
+    margin-top: 1rem;
+  }
+  .info-prose h2 {
+    margin-top: 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-gray-900);
+  }
+  .info-prose h2:first-child {
+    margin-top: 0;
+  }
+  .info-prose h3 {
+    margin-top: 1.5rem;
+    font-weight: 600;
+    color: var(--color-gray-900);
+  }
+  .info-prose ul:not(.not-prose) {
+    list-style: none;
+    padding-left: 0;
+  }
+  .info-prose ul:not(.not-prose) > li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .info-prose ul:not(.not-prose) > li + li {
+    margin-top: 0.5rem;
+  }
+  /* Coral dot bullets */
+  .info-prose ul:not(.not-prose) > li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.7em;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: var(--color-primary-500);
+  }
+  .info-prose a:not(.not-prose) {
+    color: var(--color-primary-600);
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
+  .info-prose a:not(.not-prose):hover {
+    text-decoration: underline;
+  }
+  .info-prose strong {
+    color: var(--color-gray-900);
+  }
 }
 
 @layer base {

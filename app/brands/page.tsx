@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Sparkles, Star, Tags } from "lucide-react";
+import { ArrowRight, Sparkles, Star, Tags } from "lucide-react";
 import getBrands from "@/services/brands.service";
 import { getCatalog } from "@/services/products.service";
 import Loading from "../_components/Loading/Loading";
@@ -34,46 +34,23 @@ const BrandsGrid = async () => {
       counts.set(item.brandId, (counts.get(item.brandId) ?? 0) + 1);
   const countsLoaded = catalog.length > 0;
 
-  // Brands with products first (most products first), then A–Z
-  const sorted = [...brands].sort(
-    (a, b) =>
-      (counts.get(b._id) ?? 0) - (counts.get(a._id) ?? 0) ||
-      a.name.localeCompare(b.name),
-  );
+  // Only brands that have products, most products first, then A–Z
+  // (if the counts failed to load, show every brand)
+  const sorted = [...brands]
+    .filter((brand) => !countsLoaded || (counts.get(brand._id) ?? 0) > 0)
+    .sort(
+      (a, b) =>
+        (counts.get(b._id) ?? 0) - (counts.get(a._id) ?? 0) ||
+        a.name.localeCompare(b.name),
+    );
 
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
       {sorted.map((brand, i) => {
         const count = counts.get(brand._id) ?? 0;
-        // If the counts failed to load, keep every card clickable
-        const isEmpty = countsLoaded && count === 0;
 
         return (
           <Reveal key={brand._id} delay={(i % 6) * 60} className="h-full">
-            {isEmpty ? (
-              <div
-                aria-disabled="true"
-                title="No products from this brand yet"
-                className="flex h-full cursor-not-allowed flex-col rounded-2xl border border-dashed border-gray-200 bg-gray-50/70 p-3 sm:p-4"
-              >
-                <div className="relative mb-3 aspect-square overflow-hidden rounded-xl bg-white">
-                  <Image
-                    src={brand.image}
-                    alt={brand.name}
-                    fill
-                    sizes={imageSizes}
-                    className="object-contain p-4 opacity-50 grayscale"
-                  />
-                  <span className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-gray-500">
-                    <Clock className="size-3" aria-hidden="true" />
-                    Coming Soon
-                  </span>
-                </div>
-                <h2 className="text-center text-sm font-semibold text-gray-500">
-                  {brand.name}
-                </h2>
-              </div>
-            ) : (
               <Link
                 href={`/products?brand=${brand._id}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-sm transition-all duration-300 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-600/10 motion-safe:hover:-translate-y-1.5 sm:p-4"
@@ -107,7 +84,6 @@ const BrandsGrid = async () => {
 
                 <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-violet-500 to-fuchsia-500 transition-all duration-500 group-hover:w-full" />
               </Link>
-            )}
           </Reveal>
         );
       })}

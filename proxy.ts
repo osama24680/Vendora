@@ -1,9 +1,10 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
+// Pages that show one user's data: send guests to /login.
+// Anything here must also be in `matcher` below.
 const protectedRoutes = [
   "/wishlist",
-  "/categories",
   "/cart",
   "/checkout",
   "/allorders",
@@ -37,7 +38,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/wishlist/:path*",
-    "/categories/:path*",
     "/cart/:path*",
     "/checkout/:path*",
     "/allorders/:path*",

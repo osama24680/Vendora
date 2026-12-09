@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Headphones, Layers, Shirt, Watch } from "lucide-react";
+import { ArrowUpRight, Headphones, Layers, Shirt, Watch } from "lucide-react";
 import getCategories from "@/services/categories.service";
 import getProductCountsByCategory from "@/services/getProductCounts.service";
 import Loading from "../_components/Loading/Loading";
@@ -30,43 +30,28 @@ const CategoriesGrid = async () => {
     );
   }
 
+  // Only categories that have products (counts is null when its request
+  // failed: then show them all)
+  const withProducts =
+    counts === null
+      ? categories
+      : categories
+          .filter((category) => (counts[category._id] ?? 0) > 0)
+          .sort((a, b) => counts[b._id] - counts[a._id]);
+
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
-      {categories.map((category, i) => {
+    <div
+      className={
+        withProducts.length <= 3
+          ? "mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6"
+          : "grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5"
+      }
+    >
+      {withProducts.map((category, i) => {
         const count = counts?.[category._id] ?? 0;
-        // counts is null when the request failed: keep the cards clickable
-        const isEmpty = counts !== null && count === 0;
 
         return (
           <Reveal key={category._id} delay={(i % 5) * 80}>
-            {isEmpty ? (
-              <div
-                aria-disabled="true"
-                title="No products in this category yet"
-                className="relative h-full cursor-not-allowed overflow-hidden rounded-3xl border border-dashed border-gray-200 bg-gray-50/70 p-2 pb-4"
-              >
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-gray-100">
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    fill
-                    sizes={imageSizes}
-                    className="object-cover opacity-60 grayscale"
-                  />
-                  <span className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-gray-500 shadow-sm backdrop-blur-sm">
-                    <Clock className="size-3" aria-hidden="true" />
-                    Coming Soon
-                  </span>
-                </div>
-
-                <h3 className="text-center font-bold text-gray-500">
-                  {category.name}
-                </h3>
-                <p className="mt-1 text-center text-xs text-gray-500">
-                  No products yet
-                </p>
-              </div>
-            ) : (
               <Link
                 href={`/products?category=${category._id}`}
                 className="group relative block h-full overflow-hidden rounded-3xl bg-white p-2 pb-4 ring-1 ring-gray-200/70 transition-all duration-300 hover:shadow-lift hover:ring-gray-300 motion-safe:hover:-translate-y-1"
@@ -98,7 +83,6 @@ const CategoriesGrid = async () => {
 
                 <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary-500 to-iris-500 transition-all duration-500 group-hover:w-full" />
               </Link>
-            )}
           </Reveal>
         );
       })}

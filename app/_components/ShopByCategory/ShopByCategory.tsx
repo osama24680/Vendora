@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import getCategories from "@/services/categories.service";
@@ -13,6 +13,18 @@ const RenderDesign = async () => {
     getCategories(),
     getProductCountsByCategory(),
   ]);
+
+  // Only show categories that have products (counts is null when its request
+  // failed: then show them all rather than an empty section)
+  const withProducts =
+    counts === null
+      ? (categories ?? [])
+      : (categories ?? [])
+          .filter((cat) => (counts[cat._id] ?? 0) > 0)
+          .sort((a, b) => counts[b._id] - counts[a._id]);
+
+  if (!withProducts.length) return null;
+
   return (
     <section id="categories" className="py-10">
       <div className="container">
@@ -22,11 +34,15 @@ const RenderDesign = async () => {
           link={{ label: "View All Categories", href: "/categories" }}
         />
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
-          {categories?.map((cat, i: number) => {
+        <div
+          className={
+            withProducts.length <= 3
+              ? "grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4"
+              : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4"
+          }
+        >
+          {withProducts.map((cat, i: number) => {
             const count = counts?.[cat._id] ?? 0;
-            // counts is null when the request failed: keep the cards clickable
-            const isEmpty = counts !== null && count === 0;
 
             return (
               <Reveal
@@ -35,28 +51,6 @@ const RenderDesign = async () => {
                 delay={(i % 5) * 70}
                 className="h-full"
               >
-                {isEmpty ? (
-                  <div
-                    aria-disabled="true"
-                    title="No products in this category yet"
-                    className="flex h-full cursor-not-allowed flex-col rounded-3xl border border-dashed border-gray-200 bg-gray-50/70 p-2"
-                  >
-                    <div className="mb-3 aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
-                      <Image
-                        src={cat.image}
-                        alt={cat.name}
-                        width={400}
-                        height={300}
-                        className="size-full object-cover opacity-60 grayscale"
-                      />
-                    </div>
-                    <h3 className="px-2 font-medium text-gray-500">{cat.name}</h3>
-                    <p className="mt-0.5 flex items-center gap-1 px-2 pb-2 text-xs text-gray-500">
-                      <Clock className="size-3" aria-hidden="true" />
-                      Coming Soon
-                    </p>
-                  </div>
-                ) : (
                   <Link
                     href={`/products?category=${cat._id}`}
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-2 ring-1 ring-gray-200/70 transition-all duration-300 hover:shadow-lift hover:ring-gray-300 motion-safe:hover:-translate-y-1"
@@ -88,7 +82,6 @@ const RenderDesign = async () => {
                       </p>
                     )}
                   </Link>
-                )}
               </Reveal>
             );
           })}
