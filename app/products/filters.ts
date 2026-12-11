@@ -10,6 +10,7 @@ export interface IProductFilters {
   minPrice?: number;
   maxPrice?: number;
   sort?: string;
+  onSale?: true; // ?sale=1: only discounted products
   page: number;
   view?: "list"; // grid is the default, so only list goes in the URL
 }
@@ -22,6 +23,7 @@ export const sortOptions = [
   { value: "-price", label: "Price: High to Low" },
   { value: "-ratingsAverage", label: "Top Rated" },
   { value: "-sold", label: "Best Selling" },
+  { value: "-createdAt", label: "Newest" },
 ];
 
 // ?category=a&category=b comes as ["a","b"], ?category=a as "a": always an array
@@ -48,6 +50,7 @@ export function parseFilters(params: RawSearchParams): IProductFilters {
     sort: sortOptions.some((o) => o.value && o.value === sort)
       ? sort
       : undefined,
+    onSale: toArray(params.sale)[0] === "1" ? true : undefined,
     page: Number.isInteger(page) && page >= 1 ? page : 1,
     view: toArray(params.view)[0] === "list" ? "list" : undefined,
   };
@@ -64,6 +67,7 @@ export function filtersToHref(
   filters.brands.forEach((id) => query.append("brand", id));
   if (filters.minPrice) query.set("minPrice", String(filters.minPrice));
   if (filters.maxPrice) query.set("maxPrice", String(filters.maxPrice));
+  if (filters.onSale) query.set("sale", "1");
   if (filters.sort) query.set("sort", filters.sort);
   if (filters.page > 1) query.set("page", String(filters.page));
   if (filters.view) query.set("view", filters.view);
@@ -75,7 +79,8 @@ export const hasActiveFilters = (filters: IProductFilters) =>
   Boolean(filters.q) ||
   filters.categories.length > 0 ||
   filters.brands.length > 0 ||
-  Boolean(filters.minPrice || filters.maxPrice);
+  Boolean(filters.minPrice || filters.maxPrice) ||
+  Boolean(filters.onSale);
 
 // The API's keyword search is broken, so we search in code.
 // Every word must appear somewhere in the text (title + brand + category):

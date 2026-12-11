@@ -21,14 +21,14 @@ export const LogoMark = ({ className }: { className?: string }) => (
     <path
       d="M15 14v-2.5a5 5 0 0 1 10 0V14"
       fill="none"
-      stroke="#ff7a5c"
+      stroke="#dfad7d"
       strokeWidth="2.4"
       strokeLinecap="round"
     />
     {/* the "V" */}
     <path
       d="M11.5 16.5h5.2L20 25.2l3.3-8.7h5.2L22.4 30a2.6 2.6 0 0 1-4.8 0Z"
-      fill="#ff5a36"
+      fill="#b97753"
     />
   </svg>
 );

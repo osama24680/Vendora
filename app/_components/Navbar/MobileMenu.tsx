@@ -65,7 +65,7 @@ const MobileMenu = ({
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
-        className="ml-1 flex size-10 items-center justify-center rounded-xl bg-gray-900 text-white transition-colors hover:bg-primary-600 xl:hidden"
+        className="ml-1 flex size-10 items-center justify-center rounded-xl bg-gray-900 text-white transition-colors hover:bg-primary-600 xl:hidden over-hero:bg-(--nav-accent) over-hero:text-(--nav-accent-ink)"
       >
         <Menu className="size-4.5" />
       </button>

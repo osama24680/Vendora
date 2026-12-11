@@ -29,6 +29,7 @@ const ProductInfo = ({ product }: { product: IProduct }) => (
     <span className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-white">
       <Image
         src={product.imageCover}
+        data-cart-image={product._id}
         alt=""
         fill
         sizes="64px"

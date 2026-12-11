@@ -76,7 +76,7 @@ const LoginPage = () => {
   return (
     <main className="py-4">
       {/* Fills the screen under the header: announcement bar + navbar (+ nav rail on xl), 2rem = main padding */}
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-12 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2">
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-12 px-4 lg:min-h-[calc(100dvh-5.25rem-2rem)] lg:grid-cols-2">
         <div className="hidden h-full py-4 lg:block">
           <AuthShowcase
             title="Everything you love, one cart away."

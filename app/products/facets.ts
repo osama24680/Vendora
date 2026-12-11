@@ -25,7 +25,8 @@ interface INamed {
 
 const inPrice = (item: ICatalogItem, filters: IProductFilters) =>
   (!filters.minPrice || item.price >= filters.minPrice) &&
-  (!filters.maxPrice || item.price <= filters.maxPrice);
+  (!filters.maxPrice || item.price <= filters.maxPrice) &&
+  (!filters.onSale || item.onSale); // "On sale" narrows every count too
 
 // Counts per id, then keeps an option if it has products OR is ticked
 // (a ticked option must stay visible so it can be unticked)

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   Check,
   Package,
@@ -177,6 +177,33 @@ const ProductTabs = ({ product }: { product: IProductDetails }) => {
   ];
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Links to "#reviews" (the rating under the title, the review preview)
+  // open the Reviews tab and scroll to it
+  useEffect(() => {
+    const open = (e?: Event) => {
+      if (location.hash !== "#reviews") return;
+      e?.preventDefault();
+      setActive(1);
+      document
+        .getElementById("product-info")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    open();
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href="#reviews"]');
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, "", "#reviews");
+      open();
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", open);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", open);
+    };
+  }, []);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;

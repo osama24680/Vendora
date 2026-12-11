@@ -87,8 +87,8 @@ const SignupPage = () => {
 
   return (
     <main className="py-4">
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2 lg:gap-12">
-        <div className="lg:sticky lg:top-24 xl:top-36 lg:self-start">
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 lg:min-h-[calc(100dvh-5.25rem-2rem)] lg:grid-cols-2 lg:gap-12">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <div>
             <h1 className="text-4xl font-extrabold text-gray-900">
               Welcome to <span className="text-primary-600">Vendora</span>

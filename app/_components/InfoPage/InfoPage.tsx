@@ -100,7 +100,7 @@ export default function InfoPage({
 
       <div className="container mx-auto grid gap-8 px-4 py-10 lg:grid-cols-[16rem_1fr]">
         {/* Side menu: horizontal scroll on phones, sticky column on desktop */}
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="Help and legal pages" className="space-y-6">
             {groups.map((group) => (
               <div key={group.title}>

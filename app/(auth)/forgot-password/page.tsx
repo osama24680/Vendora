@@ -14,7 +14,7 @@ const ForgotPasswordPage = () => {
   return (
     <main className="py-4">
       {/* Same full-height two-column layout as the login page */}
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2">
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:min-h-[calc(100dvh-5.25rem-2rem)] lg:grid-cols-2">
         {/* Illustration (Figma): lock tile with an envelope and a shield floating around it */}
         <div className="hidden space-y-6 text-center lg:block">
           <div className="relative flex h-96 items-center justify-center overflow-hidden rounded-3xl bg-linear-to-br from-primary-50 via-white to-iris-50 ring-1 ring-gray-200/70">

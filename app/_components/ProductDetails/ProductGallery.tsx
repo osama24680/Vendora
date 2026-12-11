@@ -14,12 +14,14 @@ import { cn } from "@/lib/utils";
 interface IProps {
   images: string[];
   title: string;
+  /** Tags the photo on show, so "Add to cart" can fly it into the bag */
+  productId?: string;
 }
 
 const arrowClass =
   "size-9 border-0 bg-white/90 text-gray-700 shadow-md hover:scale-110 hover:bg-white hover:text-primary-600 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 [&_svg:not([class*='size-'])]:size-5";
 
-const ProductGallery = ({ images, title }: IProps) => {
+const ProductGallery = ({ images, title, productId }: IProps) => {
   const hasMany = images.length > 1;
   const [mainApi, setMainApi] = useState<CarouselApi>();
   const [thumbsApi, setThumbsApi] = useState<CarouselApi>();
@@ -63,6 +65,7 @@ const ProductGallery = ({ images, title }: IProps) => {
                 <Image
                   src={src}
                   alt={i === active ? title : ""}
+                  data-cart-image={i === active ? productId : undefined}
                   fill
                   draggable={false}
                   sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 100vw"

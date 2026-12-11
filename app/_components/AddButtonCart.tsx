@@ -1,12 +1,13 @@
 "use client";
 import {
   addProductToCart,
-  updateCartItemQuantity,
+  addProductWithQuantity,
 } from "@/services/actions/cart.actions";
 import { useRouter } from "next/navigation";
-import { ReactNode } from "react";
+import { ReactNode, useState, type MouseEvent } from "react";
 import toast from "react-hot-toast";
 import { useCartDrawer } from "./CartDrawer/CartDrawerContext";
+import { startBagFlight } from "./BagFly/bagFlight";
 
 interface IProductProps {
   type: "button";
@@ -30,25 +31,41 @@ export function AddButton({
 }: IProductProps) {
   const router = useRouter();
   const drawer = useCartDrawer();
+  const [busy, setBusy] = useState(false);
 
-  async function handleCart() {
-    const toastId = toast.loading("Adding to cart...");
-    const result = quantity
-      ? await updateCartItemQuantity(quantity, productId)
-      : await addProductToCart(productId);
+  async function handleCart(e: MouseEvent<HTMLButtonElement>) {
+    setBusy(true);
+    // The Vendora bag rises at once: it is the "adding..." feedback.
+    // The product only drops in if the request really succeeds.
+    const flight = startBagFlight(productId, e.currentTarget);
+    try {
+      const result = quantity
+        ? await addProductWithQuantity(productId, quantity)
+        : await addProductToCart(productId);
 
-    if ("alreadyInCart" in result && result.alreadyInCart) {
-      toast(result.message, { id: toastId, icon: "🛒" });
-      return;
+      // Already in the cart (checked by product id on the server): the photo
+      // goes to the bag, gets refused and flies back to its place
+      if ("alreadyInCart" in result && result.alreadyInCart) {
+        await flight.rejected();
+        toast(result.message, { icon: "🛒" });
+        return;
+      }
+      if (!result.ok) {
+        await flight.fail();
+        toast.error(result.message ?? "Could not add to cart");
+        return;
+      }
+      router.refresh(); // update the Navbar cart count meanwhile
+      // "+5" when 5 were added from the product page, "+1" from a card
+      await flight.success(quantity ?? 1);
+      // Then the drawer slides in with the item, as if the bag went into it
+      drawer.open(productId);
+    } catch {
+      await flight.fail();
+      toast.error("Could not add to cart");
+    } finally {
+      setBusy(false);
     }
-    if (!result.ok) {
-      toast.error(result.message ?? "Could not add to cart", { id: toastId });
-      return;
-    }
-    // Success: the drawer slides in and shows it, no toast needed
-    toast.dismiss(toastId);
-    drawer.open(productId);
-    router.refresh(); // update the Navbar cart count
   }
   return (
     <button
@@ -57,7 +74,8 @@ export function AddButton({
       aria-label={ariaLabel}
       title={title}
       type={type}
-      disabled={disabled}
+      disabled={disabled || busy}
+      aria-busy={busy}
     >
       {children}
     </button>

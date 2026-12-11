@@ -446,7 +446,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
       </div>
 
       {/* ===== Order summary (sticks while scrolling) ===== */}
-      <aside className={cn(cardClass, "lg:sticky lg:top-28 xl:top-36")}>
+      <aside className={cn(cardClass, "lg:sticky lg:top-24")}>
         <div className={cardHeaderClass}>
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <ShoppingBag className="size-5" aria-hidden="true" />

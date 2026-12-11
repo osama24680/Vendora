@@ -61,6 +61,32 @@ export async function updateCartItemQuantity(
     message: data.message as string,
   };
 }
+// The product page's "Add to Cart" with a chosen quantity. PUT /cart/:id only
+// works for an item already in the cart, so a new product is added first
+// (POST puts 1 in the cart) and then set to the chosen count. A product that
+// is already in the cart (matched by its id) is not touched: the UI says so.
+export async function addProductWithQuantity(
+  productId: string,
+  quantity: number,
+) {
+  const token = await getApiToken();
+  if (token && (await isInCart(token, productId))) {
+    return {
+      ok: false,
+      alreadyInCart: true,
+      message: "This product is already in your cart",
+    };
+  }
+  const added = await fetch(`${baseURL}/api/v1/cart`, {
+    method: "POST",
+    headers: { "content-type": "application/json", token },
+    body: JSON.stringify({ productId }),
+  });
+  const data = await added.json();
+  if (!added.ok || quantity <= 1)
+    return { ok: added.ok, message: data.message as string };
+  return updateCartItemQuantity(quantity, productId);
+}
 export async function deleteCartItem(productId: string) {
   const token = await getApiToken();
   const response = await fetch(`${baseURL}/api/v1/cart/${productId}`, {

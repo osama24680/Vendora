@@ -16,7 +16,7 @@ const ProfileNav = () => {
   return (
     <nav
       aria-label="My Account"
-      className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-28 xl:top-36"
+      className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-24"
     >
       <p className="border-b border-gray-100 px-5 py-4 font-semibold text-gray-800">
         My Account

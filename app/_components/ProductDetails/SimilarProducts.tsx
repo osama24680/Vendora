@@ -8,9 +8,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import Loading from "../Loading/Loading";
 import ProductCard from "../ProductCard/ProductCard";
 import Reveal from "../Reveal/Reveal";
+import { RailSkeleton } from "../ProductCard/ProductCardSkeleton";
 import SectionHeading from "../SectionHeading/SectionHeading";
 
 interface IProps {
@@ -72,7 +72,7 @@ const RenderDesign = async ({ productId }: IProps) => {
 
 const SimilarProducts = ({ productId }: IProps) => {
   return (
-    <Suspense fallback={<Loading label="Loading similar products" />}>
+    <Suspense fallback={<RailSkeleton label="Loading similar products" />}>
       <RenderDesign productId={productId} />
     </Suspense>
   );

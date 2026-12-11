@@ -1,22 +1,19 @@
-import Hero from "./_components/Hero/Hero";
-import DealBanners from "./_components/DealBanners/DealBanners";
-import FeaturedProducts from "./_components/FeaturedProducts/FeaturedProducts";
+import HeroShowcaseSection from "./_components/HeroShowcase/HeroShowcaseSection";
+import CampaignBanners from "./_components/DealBanners/CampaignBanners";
+import ProductRails from "./_components/ProductRails/ProductRails";
 import Newsletter from "./_components/Newsletter/Newsletter";
-import PromoCards from "./_components/PromoCards/PromoCards";
-import ShopByCategory from "./_components/ShopByCategory/ShopByCategory";
+import EditorialCategories from "./_components/ShopByCategory/EditorialCategories";
 
-export default function Home({ searchParams }: PageProps<"/">) {
+export default function Home() {
   return (
     <main>
       <h1 className="sr-only">
         Vendora: fashion, electronics and everyday essentials
       </h1>
-      <Hero />
-      <PromoCards />
-      <ShopByCategory />
-      <DealBanners />
-      {/* The filters live in the URL: Featured Products reads them */}
-      <FeaturedProducts searchParams={searchParams} />
+      <HeroShowcaseSection />
+      <EditorialCategories />
+      <CampaignBanners />
+      <ProductRails />
       <Newsletter />
     </main>
   );

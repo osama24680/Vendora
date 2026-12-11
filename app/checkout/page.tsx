@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { privatePage } from "@/app/seo";
 import Link from "next/link";
+import CheckoutSteps from "@/app/_components/Cart/CheckoutSteps";
 import {
   ArrowLeft,
   ChevronRight,
@@ -96,12 +97,15 @@ const RenderDesign = async () => {
             action={{ label: "Start Shopping", href: "/products" }}
           />
         ) : (
-          <CheckoutForm
-            cartId={cartId}
-            addresses={addresses}
-            items={items}
-            subtotal={subtotal}
-          />
+          <>
+            <CheckoutSteps current={1} />
+            <CheckoutForm
+              cartId={cartId}
+              addresses={addresses}
+              items={items}
+              subtotal={subtotal}
+            />
+          </>
         )}
       </div>
     </main>

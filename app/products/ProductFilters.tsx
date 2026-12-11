@@ -4,10 +4,7 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Slider } from "@/components/ui/slider";
-import {
-  filtersToHref,
-  type IProductFilters,
-} from "./filters";
+import { filtersToHref, type IProductFilters } from "./filters";
 
 interface IOption {
   _id: string;
@@ -158,7 +155,7 @@ const ProductFilters = ({
         aria-label="Filters"
         className={cn(
           "fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] overflow-y-auto bg-white p-5 shadow-2xl transition-transform duration-300",
-          "lg:sticky lg:top-28 xl:top-36 lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:rounded-2xl lg:border lg:border-gray-100 lg:shadow-sm",
+          "lg:sticky lg:top-24 lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:rounded-2xl lg:border lg:border-gray-100 lg:shadow-sm",
           open ? "translate-x-0" : "-translate-x-full",
           isPending && "pointer-events-none",
         )}
@@ -213,8 +210,44 @@ const ProductFilters = ({
             isPending && "opacity-60",
           )}
         >
-          {/* Categories */}
+          {/* On sale only: a switch, since it's yes or no */}
           <section>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={!!filters.onSale}
+              onClick={() =>
+                apply({ onSale: filters.onSale ? undefined : true })
+              }
+              className="flex w-full items-center justify-between gap-3 rounded-xl bg-primary-50 px-3 py-2.5 text-left transition hover:bg-primary-100"
+            >
+              <span>
+                <span className="block text-sm font-bold text-gray-800">
+                  On sale only
+                </span>
+                <span className="block text-xs text-gray-500">
+                  Show discounted pieces
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+                  filters.onSale ? "bg-primary-600" : "bg-gray-300",
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+                    filters.onSale && "translate-x-5",
+                  )}
+                />
+              </span>
+            </button>
+          </section>
+
+          {/* Categories */}
+          <section className="border-t border-gray-100 pt-5">
             <h3 className={sectionTitle}>Categories</h3>
             <div className="max-h-56 space-y-0.5 overflow-y-auto pe-1">
               {categories.map((category) => (

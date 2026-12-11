@@ -12,7 +12,6 @@ import {
   getProductsPage,
   PRODUCTS_PER_PAGE,
 } from "@/services/products.service";
-import Loading from "../_components/Loading/Loading";
 import Pagination from "../_components/Pagination/Pagination";
 import ProductCard from "../_components/ProductCard/ProductCard";
 import ProductListItem from "../_components/ProductCard/ProductListItem";
@@ -21,6 +20,7 @@ import Reveal from "../_components/Reveal/Reveal";
 import ProductFilters from "./ProductFilters";
 import { getFacets } from "./facets";
 import SortSelect from "./SortSelect";
+import { GridSkeleton } from "../_components/ProductCard/ProductCardSkeleton";
 import {
   filtersToHref,
   hasActiveFilters,
@@ -97,6 +97,8 @@ const getChips = (
       href: without({ minPrice: undefined, maxPrice: undefined }),
     });
   }
+  if (filters.onSale)
+    chips.push({ label: "On sale", href: without({ onSale: undefined }) });
   return chips;
 };
 
@@ -124,6 +126,7 @@ const RenderDesign = async ({ searchParams }: IProps) => {
       minPrice: filters.minPrice,
       maxPrice: filters.maxPrice,
       sort: filters.sort,
+      onSale: filters.onSale,
     },
   );
   // ?page=99 when there are only 3 pages → 404 instead of an empty grid
@@ -388,7 +391,15 @@ const RenderDesign = async ({ searchParams }: IProps) => {
 const ProductsPage = ({ searchParams }: IProps) => {
   return (
     <Suspense
-      fallback={<Loading label="Loading products" className="min-h-screen" />}
+      fallback={
+        <div className="container mx-auto grid min-h-screen items-start gap-6 px-4 py-8 lg:grid-cols-[16rem_1fr]">
+          <div
+            aria-hidden="true"
+            className="hidden h-[32rem] rounded-3xl bg-white ring-1 ring-gray-200/70 motion-safe:animate-pulse lg:block"
+          />
+          <GridSkeleton />
+        </div>
+      }
     >
       <RenderDesign searchParams={searchParams} />
     </Suspense>

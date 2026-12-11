@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { privatePage } from "@/app/seo";
 import Image from "next/image";
 import Link from "next/link";
+import CheckoutSteps from "@/app/_components/Cart/CheckoutSteps";
 import {
   ArrowLeft,
   Check,
@@ -137,7 +138,7 @@ const OrderSummary = ({
   const progress = Math.min(100, (subtotal / FREE_SHIPPING_FROM) * 100);
 
   return (
-    <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-28 xl:top-36">
+    <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-24">
       <div className="bg-gray-950 px-6 py-5 text-white">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           <ShoppingBag className="size-5" aria-hidden="true" />
@@ -304,28 +305,31 @@ const RenderDesign = async () => {
             action={{ label: "Start Shopping", href: "/products" }}
           />
         ) : (
-          <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
-            <div>
-              <ul className="space-y-4">
-                {items.map((item) => (
-                  <CartItem key={item._id} item={item} />
-                ))}
-              </ul>
+          <>
+            <CheckoutSteps current={0} />
+            <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+              <div>
+                <ul className="space-y-4">
+                  {items.map((item) => (
+                    <CartItem key={item._id} item={item} />
+                  ))}
+                </ul>
 
-              <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-5">
-                <Link
-                  href="/products"
-                  className="group flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700"
-                >
-                  <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-                  Continue Shopping
-                </Link>
-                <ClearCart />
+                <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-5">
+                  <Link
+                    href="/products"
+                    className="group flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700"
+                  >
+                    <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+                    Continue Shopping
+                  </Link>
+                  <ClearCart />
+                </div>
               </div>
-            </div>
 
-            <OrderSummary itemsCount={itemsCount} subtotal={subtotal} />
-          </div>
+              <OrderSummary itemsCount={itemsCount} subtotal={subtotal} />
+            </div>
+          </>
         )}
       </div>
     </main>

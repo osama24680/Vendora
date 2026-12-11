@@ -7,6 +7,7 @@ import CompareButton from "../Compare/CompareButton";
 import { toCompareItem } from "../Compare/compareItem";
 import Rating from "../Rating/Rating";
 import { AddButton } from "../AddButtonCart";
+import TryOnButton from "../FittingRoom/TryOnButton";
 
 const actionClass =
   "flex size-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-600 transition-all duration-200 hover:scale-110 hover:border-transparent hover:shadow-md";
@@ -37,6 +38,7 @@ const ProductListItem = ({ product, inWishlist = false }: IProps) => {
       >
         <Image
           src={product.imageCover}
+          data-cart-image={product._id}
           alt={product.title}
           fill
           sizes="160px"
@@ -111,6 +113,12 @@ const ProductListItem = ({ product, inWishlist = false }: IProps) => {
             <CompareButton
               item={toCompareItem(product)}
               className={`${actionClass} hidden hover:text-iris-600 sm:flex`}
+            />
+            <TryOnButton
+              productId={product._id}
+              title={product.title}
+              image={product.imageCover}
+              className={`${actionClass} hover:text-primary-600`}
             />
             <AddButton
               type="button"

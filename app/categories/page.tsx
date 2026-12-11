@@ -1,20 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Headphones, Layers, Shirt, Watch } from "lucide-react";
+import { Headphones, Layers, Shirt, Watch } from "lucide-react";
 import getCategories from "@/services/categories.service";
 import getProductCountsByCategory from "@/services/getProductCounts.service";
 import Loading from "../_components/Loading/Loading";
-import Reveal from "../_components/Reveal/Reveal";
+import { EditorialGrid } from "../_components/ShopByCategory/EditorialCategories";
 
 export const metadata: Metadata = {
   title: "All Categories | Vendora",
   description: "Browse our wide range of product categories",
 };
-
-const imageSizes =
-  "(min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw";
 
 const CategoriesGrid = async () => {
   const [categories, counts] = await Promise.all([
@@ -39,55 +35,7 @@ const CategoriesGrid = async () => {
           .filter((category) => (counts[category._id] ?? 0) > 0)
           .sort((a, b) => counts[b._id] - counts[a._id]);
 
-  return (
-    <div
-      className={
-        withProducts.length <= 3
-          ? "mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6"
-          : "grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5"
-      }
-    >
-      {withProducts.map((category, i) => {
-        const count = counts?.[category._id] ?? 0;
-
-        return (
-          <Reveal key={category._id} delay={(i % 5) * 80}>
-              <Link
-                href={`/products?category=${category._id}`}
-                className="group relative block h-full overflow-hidden rounded-3xl bg-white p-2 pb-4 ring-1 ring-gray-200/70 transition-all duration-300 hover:shadow-lift hover:ring-gray-300 motion-safe:hover:-translate-y-1"
-              >
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-gray-50">
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    fill
-                    sizes={imageSizes}
-                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-110"
-                  />
-                  {/* Ink tint + arrow that fade in over the photo on hover */}
-                  <span className="absolute inset-0 flex items-end justify-end bg-linear-to-t from-gray-950/60 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="flex size-9 translate-y-2 items-center justify-center rounded-xl bg-white text-gray-900 transition-transform duration-300 group-hover:translate-y-0">
-                      <ArrowUpRight className="size-4" />
-                    </span>
-                  </span>
-                </div>
-
-                <h3 className="text-center font-bold text-gray-900">
-                  {category.name}
-                </h3>
-                {count > 0 && (
-                  <p className="mt-1 text-center text-xs text-gray-500">
-                    {count} {count === 1 ? "Product" : "Products"}
-                  </p>
-                )}
-
-                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary-500 to-iris-500 transition-all duration-500 group-hover:w-full" />
-              </Link>
-          </Reveal>
-        );
-      })}
-    </div>
-  );
+  return <EditorialGrid categories={withProducts} counts={counts} />;
 };
 
 export default function CategoriesPage() {

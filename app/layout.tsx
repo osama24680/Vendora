@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
-import AnnouncementBar from "./_components/AnnouncementBar/AnnouncementBar";
+import { Fraunces, Inter, Sora } from "next/font/google";
 import Features from "./_components/Features/Features";
 import Footer from "./_components/Footer/Footer";
 import Navbar from "./_components/Navbar/Navbar";
@@ -11,6 +10,7 @@ import CartDrawer from "./_components/CartDrawer/CartDrawer";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Providers from "./_components/Providers";
+import FittingRoom from "./_components/FittingRoom/FittingRoom";
 import { baseOpenGraph, siteName, siteUrl } from "./seo";
 // Vendora type pair: Sora for headings (geometric, confident),
 // Inter for body text (very readable at small sizes)
@@ -22,6 +22,12 @@ const sora = Sora({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+});
+// Fraunces (soft serif) is only for the home hero titles: the luxury touch
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
 const description =
@@ -45,10 +51,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("font-sans", sora.variable, inter.variable)}>
+    <html
+      lang="en"
+      className={cn(
+        "font-sans",
+        sora.variable,
+        inter.variable,
+        fraunces.variable,
+      )}
+    >
       <body className="min-h-screen bg-white font-sans text-gray-700 antialiased">
         <Providers>
-          <AnnouncementBar />
           <Navbar />
           {children}
           <Features />
@@ -59,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <CompareBar />
           </Suspense>
           <CartDrawer />
+          <FittingRoom />
           <AppToaster />
         </Providers>
       </body>

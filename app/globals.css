@@ -3,10 +3,51 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The Navbar pill while it floats over the home hero photo (see HeroShowcase) */
+@custom-variant over-hero (&:where(:root:has([data-hero-pos="top"]) *));
+
+/* Each hero slide lends the pill its colours: tinted glass, ink and accent */
+:root:has([data-hero-slide="crimson"]) {
+  --nav-tint: rgb(122 26 16 / 0.3);
+  --nav-ink: #fff4ee;
+  --nav-accent: #fff4ee;
+  --nav-accent-ink: #7a1a10;
+}
+:root:has([data-hero-slide="midnight"]) {
+  --nav-tint: rgb(10 16 32 / 0.4);
+  --nav-ink: #e3ecff;
+  --nav-accent: #8fb8ff;
+  --nav-accent-ink: #0a1220;
+}
+:root:has([data-hero-slide="emerald"]) {
+  --nav-tint: rgb(8 36 22 / 0.4);
+  --nav-ink: #eef5ef;
+  --nav-accent: #d8b45a;
+  --nav-accent-ink: #0d1f17;
+}
+:root:has([data-hero-slide="apricot"]) {
+  --nav-tint: rgb(90 52 24 / 0.35);
+  --nav-ink: #fff6ec;
+  --nav-accent: #fff6ec;
+  --nav-accent-ink: #5a3416;
+}
+:root:has([data-hero-slide="aurora"]) {
+  --nav-tint: rgb(26 8 30 / 0.45);
+  --nav-ink: #fbe9ff;
+  --nav-accent: #f07bd8;
+  --nav-accent-ink: #1a0616;
+}
+:root:has([data-hero-slide="lagoon"]) {
+  --nav-tint: rgb(4 50 58 / 0.4);
+  --nav-ink: #e9fbfb;
+  --nav-accent: #ff4d6d;
+  --nav-accent-ink: #2a0710;
+}
 
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-heading: var(--font-sora), "Sora", var(--font-inter), sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,41 +89,45 @@
 }
 
 @theme {
-  /* ===== Vendora identity: "Ink & Coral" =====
-     primary-* = coral (actions, highlights). gray-* is re-mapped to a cool
-     "ink" scale, so every existing gray class picks up the new mood. */
-  --color-primary-50: #fff4f1;
-  --color-primary-100: #ffe6df;
-  --color-primary-200: #ffcbbd;
-  --color-primary-300: #ffa58e;
-  --color-primary-400: #ff7a5c;
-  --color-primary-500: #ff5a36;
-  --color-primary-600: #d63616; /* was #e03c18: 4.35:1 on white, now 4.77:1 */
-  --color-primary-700: #bb2f10;
-  --color-primary-800: #982912;
-  --color-primary-900: #7d2614;
+  /* ===== Vendora identity: "Apricot & Espresso" =====
+     Taken from the apricot hero photo: apricot backdrop #dfad7d, caramel
+     #b97753, chocolate #774c3a, espresso #3d2210, cream #fff6ec.
+     primary-* = caramel (actions, highlights). gray-* is a warm espresso
+     scale, so every existing gray class picks up the new mood. */
+  --color-primary-50: #fdf6ef;
+  --color-primary-100: #f9ead9;
+  --color-primary-200: #f1d4b6;
+  --color-primary-300: #e6bd92;
+  --color-primary-400: #dfad7d; /* the photo's backdrop */
+  --color-primary-500: #b97753; /* the photo's caramel */
+  --color-primary-600: #9c5c36; /* 5.2:1 on white: safe for text and buttons */
+  --color-primary-700: #7f4a2c;
+  --color-primary-800: #5a3416;
+  --color-primary-900: #3d2210;
 
-  --color-gray-50: #f7f8fb;
-  --color-gray-100: #eef0f5;
-  --color-gray-200: #e1e5ee;
-  --color-gray-300: #c8cfdc;
-  --color-gray-400: #949db0;
-  --color-gray-500: #646d82;
-  --color-gray-600: #48506a;
-  --color-gray-700: #323a52;
-  --color-gray-800: #1c2238;
-  --color-gray-900: #0f1426;
-  --color-gray-950: #070a17;
+  --color-gray-50: #faf7f3;
+  --color-gray-100: #f3eee8;
+  --color-gray-200: #e8e0d6;
+  --color-gray-300: #d4c8bb;
+  --color-gray-400: #a8998a;
+  --color-gray-500: #786a5e; /* 5.2:1 on white */
+  --color-gray-600: #5c4f45;
+  --color-gray-700: #43372e;
+  --color-gray-800: #2d231c;
+  --color-gray-900: #1e1611;
+  --color-gray-950: #120d09;
 
-  /* Secondary accent: an electric indigo for badges and tech touches */
-  --color-iris-50: #eef0ff;
-  --color-iris-100: #e0e3ff;
-  --color-iris-500: #5b5bf7;
-  --color-iris-600: #4744e0;
+  /* Secondary accent: the deep slate of the photo's clothes */
+  --color-iris-50: #eef3f5;
+  --color-iris-100: #dce6ea;
+  --color-iris-500: #4a6a76;
+  --color-iris-600: #36525d;
 
-  /* Soft, tinted shadows (ink-coloured, never pure black) */
-  --shadow-soft: 0 1px 2px rgb(15 20 38 / 0.04), 0 8px 24px -12px rgb(15 20 38 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 20 38 / 0.04), 0 24px 48px -20px rgb(15 20 38 / 0.25);
+  /* Soft, tinted shadows (espresso-coloured, never pure black) */
+  --shadow-soft:
+    0 1px 2px rgb(30 22 17 / 0.04), 0 8px 24px -12px rgb(30 22 17 / 0.12);
+  --shadow-lift:
+    0 2px 4px rgb(30 22 17 / 0.04), 0 24px 48px -20px rgb(30 22 17 / 0.25);
 
   /* Layout: a wider page with fluid side padding */
   --container-page: 96rem;
@@ -91,12 +136,17 @@
   --animate-progress: progress var(--slide-duration, 6s) linear forwards;
   --animate-grow: grow 0.7s ease-out;
   --animate-pop: pop 0.35s ease-out;
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-hero-rise: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-  /* Ticker: moves one full copy of the list to the left, then repeats */
-  @keyframes marquee {
+  /* Hero text entering: fades in while rising a little */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
     to {
-      transform: translateX(-100%);
+      opacity: 1;
+      transform: none;
     }
   }
 
@@ -161,10 +211,21 @@
     border-radius: 1.75rem;
     background-color: var(--color-gray-950);
     background-image:
-      radial-gradient(circle at 88% -10%, rgb(255 90 54 / 0.45), transparent 45%),
-      radial-gradient(circle at 0% 120%, rgb(91 91 247 / 0.35), transparent 40%),
+      radial-gradient(
+        circle at 88% -10%,
+        rgb(223 173 125 / 0.4),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 0% 120%,
+        rgb(185 119 83 / 0.3),
+        transparent 40%
+      ),
       radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
+    background-size:
+      auto,
+      auto,
+      22px 22px;
   }
 
   /* Long-form text on the help and legal pages (InfoPage) */
@@ -259,23 +320,23 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f1426;
+  --foreground: #1e1611;
   --card: #ffffff;
-  --card-foreground: #0f1426;
+  --card-foreground: #1e1611;
   --popover: #ffffff;
-  --popover-foreground: #0f1426;
-  --primary: #e03c18;
+  --popover-foreground: #1e1611;
+  --primary: #9c5c36;
   --primary-foreground: #ffffff;
-  --secondary: #eef0f5;
-  --secondary-foreground: #0f1426;
-  --muted: #f7f8fb;
-  --muted-foreground: #646d82;
-  --accent: #fff4f1;
-  --accent-foreground: #bb2f10;
+  --secondary: #f3eee8;
+  --secondary-foreground: #1e1611;
+  --muted: #faf7f3;
+  --muted-foreground: #786a5e;
+  --accent: #fdf6ef;
+  --accent-foreground: #7f4a2c;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e1e5ee;
-  --input: #e1e5ee;
-  --ring: #ff7a5c;
+  --border: #e8e0d6;
+  --input: #e8e0d6;
+  --ring: #dfad7d;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -324,4 +385,12 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Fitting room panel: drops in from the top left */
+@keyframes fitting-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
 }

@@ -8,7 +8,7 @@ export const alt = "Vendora: Everything You Love, One Cart";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const coral = "#ff5a36";
+const coral = "#b97753";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -21,7 +21,7 @@ export default function OpengraphImage() {
         justifyContent: "space-between",
         padding: 72,
         background:
-          "radial-gradient(circle at 90% 0%, rgba(255,90,54,0.55), transparent 50%), radial-gradient(circle at 0% 100%, rgba(91,91,247,0.45), transparent 45%), #070a17",
+          "radial-gradient(circle at 90% 0%, rgba(223,173,125,0.5), transparent 50%), radial-gradient(circle at 0% 100%, rgba(185,119,83,0.4), transparent 45%), #120d09",
         color: "white",
         fontFamily: "sans-serif",
         position: "relative",
@@ -58,7 +58,7 @@ export default function OpengraphImage() {
             width: 84,
             height: 84,
             borderRadius: 24,
-            background: "#0f1426",
+            background: "#1e1611",
             border: "2px solid rgba(255,255,255,0.15)",
             display: "flex",
             alignItems: "center",
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
             viewBox="0 0 24 24"
             fill="none"
           >
-            <path d="M9 8.4V6.9a3 3 0 0 1 6 0v1.5" stroke="#ff7a5c" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+            <path d="M9 8.4V6.9a3 3 0 0 1 6 0v1.5" stroke="#dfad7d" strokeWidth="1.5" strokeLinecap="round" fill="none" />
             <path d="M6.9 9.9h3.1L12 15.1l2-5.2h3.1L13.4 18a1.6 1.6 0 0 1-2.9 0Z" fill={coral} />
           </svg>
         </div>

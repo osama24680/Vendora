@@ -1,13 +1,7 @@
 "use client";
-import { useState, type ChangeEvent } from "react";
-import {
-  Check,
-  Minus,
-  Plus,
-  Share2,
-  ShoppingCart,
-  Zap,
-} from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { Check, Minus, Plus, Share2, ShoppingCart, Zap } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { AddButton } from "../AddButtonCart";
 import { AddButtonWishlist } from "../AddButtonWishlist";
 
@@ -32,6 +26,18 @@ const ProductPurchase = ({
   const inStock = stock > 0;
   const [quantity, setQuantity] = useState(1);
   const [shared, setShared] = useState(false);
+  // Phones: a bar with Add to cart sits at the bottom of the screen while
+  // the page's own buttons are out of view (they're far down on a phone)
+  const buttonsRef = useRef<HTMLDivElement>(null);
+  const [buttonsInView, setButtonsInView] = useState(true);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) =>
+      setButtonsInView(entry.isIntersecting),
+    );
+    io.observe(buttonsRef.current!);
+    return () => io.disconnect();
+  }, []);
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
     const value = Math.floor(Number(e.target.value)) || 0;
@@ -110,12 +116,12 @@ const ProductPurchase = ({
       </div>
 
       {/* TODO: connect cart, buy now and wishlist once auth and context exist */}
-      <div className="mb-3 flex flex-col gap-3 sm:flex-row">
+      <div ref={buttonsRef} className="mb-3 flex flex-col gap-3 sm:flex-row">
         <AddButton
           type="button"
           disabled={!inStock}
-          title="Buy Now"
-          ariaLabel=""
+          title="Add to cart"
+          ariaLabel={`Add ${quantity} to cart`}
           productId={productId}
           quantity={quantity}
           className="group flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3.5 font-medium text-white shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30 active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none"
@@ -157,6 +163,43 @@ const ProductPurchase = ({
             <Share2 className="size-5" />
           )}
         </button>
+      </div>
+
+      {/* The sticky bar (phones and tablets only) */}
+      <div
+        aria-hidden={buttonsInView}
+        inert={buttonsInView}
+        className={cn(
+          "fixed inset-x-3 bottom-3 z-30 flex items-center gap-3 rounded-2xl bg-white/95 p-2.5 pl-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-200/80 backdrop-blur-md transition-all duration-300 lg:hidden",
+          "mb-[env(safe-area-inset-bottom)]",
+          buttonsInView
+            ? "pointer-events-none translate-y-[calc(100%+1rem)] opacity-0"
+            : "translate-y-0 opacity-100",
+        )}
+      >
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs text-gray-500">
+            {quantity > 1 ? `${quantity} × ${unitPrice} EGP` : title}
+          </p>
+          <p className="font-heading text-lg leading-tight font-bold text-gray-900">
+            {total.toFixed(0)}
+            <span className="ml-1 text-xs font-semibold text-gray-500">
+              EGP
+            </span>
+          </p>
+        </div>
+        <AddButton
+          type="button"
+          disabled={!inStock}
+          title="Add to cart"
+          ariaLabel={`Add ${quantity} to cart`}
+          productId={productId}
+          quantity={quantity}
+          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 font-semibold text-white shadow-lg shadow-primary-600/25 transition active:scale-[0.98] disabled:bg-gray-300 disabled:shadow-none"
+        >
+          <ShoppingCart className="size-5" />
+          {inStock ? "Add to Cart" : "Out of stock"}
+        </AddButton>
       </div>
     </>
   );

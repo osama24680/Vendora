@@ -10,7 +10,8 @@ import Rating from "../_components/Rating/Rating";
 import { useCompare } from "../_components/Compare/CompareContext";
 import type { ICompareItem } from "../_components/Compare/compareItem";
 
-const finalPrice = (item: ICompareItem) => item.priceAfterDiscount ?? item.price;
+const finalPrice = (item: ICompareItem) =>
+  item.priceAfterDiscount ?? item.price;
 const discountOf = (item: ICompareItem) =>
   item.priceAfterDiscount
     ? Math.round((1 - item.priceAfterDiscount / item.price) * 100)
@@ -44,7 +45,7 @@ const rows: IRow[] = [
     label: "Discount",
     render: (item) =>
       discountOf(item) ? (
-        <span className="rounded-full bg-linear-to-r from-rose-500 to-orange-500 px-2.5 py-1 text-xs font-bold text-white">
+        <span className="rounded-full bg-linear-to-r from-primary-700 to-primary-500 px-2.5 py-1 text-xs font-bold text-white">
           -{discountOf(item)}%
         </span>
       ) : (
@@ -188,6 +189,7 @@ const CompareTable = () => {
                     >
                       <Image
                         src={item.imageCover}
+                        data-cart-image={item._id}
                         alt={item.title}
                         fill
                         sizes="(min-width: 1024px) 20vw, 40vw"
@@ -211,7 +213,10 @@ const CompareTable = () => {
             {rows.map((row) => {
               const best = winners(items, row.score);
               return (
-                <tr key={row.label} className="group/row border-t border-gray-100">
+                <tr
+                  key={row.label}
+                  className="group/row border-t border-gray-100"
+                >
                   <th
                     scope="row"
                     className="sticky left-0 z-10 bg-white p-4 text-left font-semibold text-gray-500 transition-colors group-hover/row:bg-gray-50"
@@ -225,7 +230,8 @@ const CompareTable = () => {
                         key={item._id}
                         className={cn(
                           "border-l border-gray-100 p-4 text-gray-700 transition-colors group-hover/row:bg-gray-50",
-                          isBest && "bg-primary-50/60 group-hover/row:bg-primary-50",
+                          isBest &&
+                            "bg-primary-50/60 group-hover/row:bg-primary-50",
                         )}
                       >
                         <div className="flex items-center gap-2">

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ChevronRight,
   House,
+  Quote,
   RotateCcw,
   ShieldCheck,
   Truck,
@@ -17,6 +18,7 @@ import { getWishlistIds } from "@/services/actions/wishlist.actions";
 import ProductTabs from "@/app/_components/ProductDetails/ProductTabs";
 import Rating from "@/app/_components/Rating/Rating";
 import SimilarProducts from "@/app/_components/ProductDetails/SimilarProducts";
+import CompleteTheLook from "@/app/_components/ProductDetails/CompleteTheLook";
 import { baseOpenGraph, toDescription } from "@/app/seo";
 
 interface IProps {
@@ -79,6 +81,28 @@ const RenderDesign = async ({ params }: IProps) => {
 
   const { price, priceAfterDiscount: salePrice, quantity: stock } = product;
   const unitPrice = salePrice ?? price;
+  // A review worth quoting beside the buttons: 4+ stars and real words.
+  // The demo API is full of test reviews ("test", "sssss", "x"), so those
+  // never get the spotlight (they still show in the Reviews tab).
+  const readable = (text: string) => {
+    const t = text.trim();
+    const words = t.split(/\s+/);
+    return (
+      t.length >= 10 &&
+      t.length <= 220 &&
+      words.length >= 2 &&
+      words.every((w) => /^[a-z'!.,]{2,}$/i.test(w)) &&
+      t !== t.toUpperCase() &&
+      !/\btest|review|updated|edit|(.)\1\1/i.test(t) &&
+      // says something about the product
+      /\b(great|good|love|nice|excellent|amazing|perfect|quality|comfortable|recommend|beautiful|worth|class|fits?|soft)\b/i.test(
+        t,
+      )
+    );
+  };
+  const latestReview = [...(product.reviews ?? [])]
+    .filter((r) => r.rating >= 4 && readable(r.review ?? ""))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   const discount = salePrice ? Math.round((1 - salePrice / price) * 100) : 0;
   const images = product.images.length ? product.images : [product.imageCover];
   const specs = parseSpecs(product.description);
@@ -87,7 +111,7 @@ const RenderDesign = async ({ params }: IProps) => {
 
   return (
     <main className="min-h-screen bg-gray-50/50">
-      <nav aria-label="Breadcrumb" className="py-4">
+      <nav aria-label="Breadcrumb" className="pt-8 pb-5 sm:pt-10">
         <ol className="container mx-auto flex flex-wrap items-center gap-1 px-4 text-sm">
           <li className="flex items-center">
             <Link href="/" className={crumbClass}>
@@ -128,8 +152,12 @@ const RenderDesign = async ({ params }: IProps) => {
 
       <section className="container mx-auto px-4 pb-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-          <div className="lg:sticky lg:top-24 xl:top-36 lg:w-1/3 lg:self-start xl:w-1/4">
-            <ProductGallery images={images} title={product.title} />
+          <div className="lg:sticky lg:top-24 lg:w-1/3 lg:self-start xl:w-1/4">
+            <ProductGallery
+              images={images}
+              title={product.title}
+              productId={id}
+            />
           </div>
 
           <div className="rounded-xl bg-white p-6 shadow-sm lg:w-2/3 xl:w-3/4">
@@ -151,9 +179,12 @@ const RenderDesign = async ({ params }: IProps) => {
 
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <Rating value={product.ratingsAverage} starClassName="size-5" />
-              <span className="text-sm text-gray-600">
+              <a
+                href="#reviews"
+                className="text-sm text-gray-600 underline-offset-4 hover:text-gray-900 hover:underline"
+              >
                 {product.ratingsAverage} ({product.ratingsQuantity} reviews)
-              </span>
+              </a>
             </div>
 
             <div className="mb-6 flex flex-wrap items-center gap-3">
@@ -165,7 +196,7 @@ const RenderDesign = async ({ params }: IProps) => {
                   <span className="text-lg text-gray-500 line-through">
                     {price} EGP
                   </span>
-                  <span className="rounded-full bg-linear-to-r from-rose-500 to-orange-500 px-2.5 py-1 text-xs font-bold text-white">
+                  <span className="rounded-full bg-linear-to-r from-primary-700 to-primary-500 px-2.5 py-1 text-xs font-bold text-white">
                     -{discount}%
                   </span>
                 </>
@@ -234,11 +265,45 @@ const RenderDesign = async ({ params }: IProps) => {
                 </div>
               ))}
             </div>
+
+            {/* The newest review with words in it, right by the buttons */}
+            {latestReview && (
+              <figure className="mt-6 rounded-2xl bg-gray-50 p-5">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <Rating value={latestReview.rating} starClassName="size-4" />
+                  <Quote
+                    aria-hidden="true"
+                    className="size-5 fill-primary-200 text-primary-200"
+                  />
+                </div>
+                <blockquote className="line-clamp-3 text-sm leading-relaxed text-gray-700">
+                  {latestReview.review}
+                </blockquote>
+                <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+                  <span className="font-medium text-gray-700">
+                    {latestReview.user?.name ?? "Verified buyer"}
+                  </span>
+                  <a
+                    href="#reviews"
+                    className="font-semibold text-primary-700 underline-offset-4 hover:underline"
+                  >
+                    Read all {product.reviews.length} reviews
+                  </a>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </section>
 
       <section className="container mx-auto px-4 pb-10">
+        <CompleteTheLook product={product} />
+      </section>
+
+      <section
+        id="product-info"
+        className="container mx-auto scroll-mt-28 px-4 pb-10"
+      >
         <ProductTabs product={product} />
       </section>
       <section>
