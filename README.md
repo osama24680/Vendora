@@ -7,7 +7,7 @@
 A full e-commerce storefront for fashion, electronics, beauty and everyday essentials,
 built with Next.js 16, React 19 and TypeScript on the Route e-commerce API.
 
-**Live demo:** [fresh-cart-tau-liard.vercel.app](https://fresh-cart-tau-liard.vercel.app)
+**Live demo:** [vendora-eg.vercel.app](https://vendora-eg.vercel.app)
 
 </div>
 
