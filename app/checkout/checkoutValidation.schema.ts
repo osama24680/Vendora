@@ -1,7 +1,7 @@
 import * as zod from "zod";
 
 export const checkoutValidationSchema = zod.object({
-  city: zod.string().trim().min(2, "Enter your city"),
+  city: zod.string().trim().min(2, "Choose your governorate"),
   details: zod
     .string()
     .trim()

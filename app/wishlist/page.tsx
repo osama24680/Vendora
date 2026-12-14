@@ -10,6 +10,7 @@ import { AddButton } from "../_components/AddButtonCart";
 import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import RemoveFromWishlist from "../_components/Wishlist/RemoveFromWishlist";
+import Wardrobe from "../_components/Wishlist/Wardrobe";
 
 export const metadata: Metadata = {
   title: "My Wishlist | Vendora",
@@ -148,6 +149,20 @@ const RenderDesign = async () => {
           />
         ) : (
           <>
+            {/* New: the wardrobe view. The table below stays until Osama
+                has seen it (then decide which one to keep) */}
+            <div className="mb-10">
+              <Wardrobe
+                items={items.map((p) => ({
+                  id: p._id,
+                  title: p.title,
+                  image: p.imageCover,
+                  price: p.priceAfterDiscount ?? p.price,
+                  fashion: /fashion/i.test(p.category?.name ?? ""),
+                }))}
+              />
+            </div>
+
             <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
               {/* Column titles: desktop only */}
               <div className="hidden grid-cols-[1fr_9rem_9rem_14rem] gap-4 bg-gray-50 px-6 py-4 text-sm font-medium text-gray-500 md:grid">

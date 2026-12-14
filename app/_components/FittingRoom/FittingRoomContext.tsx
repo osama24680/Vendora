@@ -27,6 +27,8 @@ interface IFittingRoom {
   lastId?: string;
   tryOn: (item: IWornItem) => void;
   takeOff: (slot: Slot) => void;
+  /** Swap the whole outfit, putting the pieces on one after another */
+  wearOutfit: (items: IWornItem[]) => void;
   close: () => void;
 }
 
@@ -99,11 +101,39 @@ export function FittingRoomProvider({
     });
   }, []);
 
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const wearOutfit = useCallback((items: IWornItem[]) => {
+    restored.current = true; // a new outfit replaces whatever was saved
+    timers.current.forEach(clearTimeout);
+    setWorn({});
+    timers.current = items.map((item, i) =>
+      setTimeout(
+        () => {
+          const fit = WEARABLES[item.id];
+          if (!fit) return;
+          setBody(fit.body);
+          setLastId(item.id);
+          setWorn((current) => ({ ...current, [fit.slot]: item }));
+        },
+        150 + i * 380,
+      ),
+    );
+  }, []);
+
   const close = useCallback(() => setIsOpen(false), []);
 
   return (
     <FittingRoomContext.Provider
-      value={{ isOpen, body, worn, lastId, tryOn, takeOff, close }}
+      value={{
+        isOpen,
+        body,
+        worn,
+        lastId,
+        tryOn,
+        takeOff,
+        wearOutfit,
+        close,
+      }}
     >
       {children}
     </FittingRoomContext.Provider>

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { GovernorateSelect } from "@/components/ui/governorate-select";
 import { AddressSchemaType } from "@/types";
 import { addAddress } from "@/services/actions/address.actions";
 import { addressValidationSchema } from "./addressValidation.schema";
@@ -175,19 +176,18 @@ const AddAddress = () => {
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid} className="gap-2">
                     <FieldLabel htmlFor={field.name} className={labelClass}>
-                      City
+                      Governorate
                     </FieldLabel>
                     <div className="relative">
                       <Building2
                         className={inputIconClass}
                         aria-hidden="true"
                       />
-                      <Input
+                      <GovernorateSelect
                         {...field}
                         id={field.name}
                         aria-invalid={fieldState.invalid}
-                        placeholder="e.g. Cairo, Alexandria, Giza"
-                        autoComplete="address-level2"
+                        autoComplete="address-level1"
                         className={inputClass}
                       />
                     </div>

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Shuffle, X } from "lucide-react";
+import toast from "react-hot-toast";
+import { shuffleLook } from "./shuffleLook";
 import { garmentImage } from "../BagFly/cloth";
 import { useFittingRoom, type IWornItem } from "./FittingRoomContext";
 import Mannequin from "./Mannequin";
@@ -104,7 +106,24 @@ function Garment({
 }
 
 export default function FittingRoom() {
-  const { isOpen, body, worn, lastId, takeOff, close } = useFittingRoom();
+  const { isOpen, body, worn, lastId, takeOff, wearOutfit, close } =
+    useFittingRoom();
+  const [shuffling, setShuffling] = useState(false);
+
+  // A whole colour-matched outfit for the current model
+  const shuffle = async () => {
+    setShuffling(true);
+    try {
+      const ids = Object.values(worn).map((item) => item!.id);
+      const outfit = await shuffleLook(body, ids);
+      if (outfit.length) wearOutfit(outfit);
+      else toast.error("No pieces to build a look from");
+    } catch {
+      toast.error("Could not build a look right now");
+    } finally {
+      setShuffling(false);
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -172,6 +191,18 @@ export default function FittingRoom() {
             <X className="size-4" />
           </button>
         </div>
+        <button
+          type="button"
+          onClick={shuffle}
+          disabled={shuffling}
+          className="group mb-2 flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-600 disabled:opacity-60"
+        >
+          <Shuffle
+            className={`size-3.5 transition-transform group-hover:rotate-180 ${shuffling ? "animate-spin" : ""}`}
+            aria-hidden="true"
+          />
+          {shuffling ? "Matching colours..." : "Shuffle a look"}
+        </button>
         <p className="mb-1.5 px-1 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
           {body === "men" ? "Men's" : "Women's"} model · wearing {pieces.length}
         </p>

@@ -8,6 +8,7 @@ import { ReactNode, useState, type MouseEvent } from "react";
 import toast from "react-hot-toast";
 import { useCartDrawer } from "./CartDrawer/CartDrawerContext";
 import { startBagFlight } from "./BagFly/bagFlight";
+import { announceCartAdd } from "./Navbar/SwingBag";
 
 interface IProductProps {
   type: "button";
@@ -58,6 +59,7 @@ export function AddButton({
       router.refresh(); // update the Navbar cart count meanwhile
       // "+5" when 5 were added from the product page, "+1" from a card
       await flight.success(quantity ?? 1);
+      announceCartAdd(quantity ?? 1); // the Navbar bag swings with the weight
       // Then the drawer slides in with the item, as if the bag went into it
       drawer.open(productId);
     } catch {

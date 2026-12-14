@@ -203,50 +203,6 @@ export const getHeroPicks = async (
   });
 };
 
-// ===== Home campaigns: each one is a real slice of the catalog =====
-export type CampaignKey = "tech" | "fits" | "steals" | "essentials";
-export interface ICampaignPick {
-  products: Pick<IProduct, "_id" | "title" | "imageCover">[]; // up to 3
-  count: number;
-  categoryIds: string[];
-  maxOff: number; // biggest discount in %, 0 when none
-}
-
-export const getCampaignPicks = async (): Promise<
-  Record<CampaignKey, ICampaignPick>
-> => {
-  const all = await getAllProducts();
-  const newest = (a: IProduct, b: IProduct) =>
-    Date.parse(b.createdAt) - Date.parse(a.createdAt);
-  const off = (p: IProduct) =>
-    isOnSale(p) ? Math.round((1 - p.priceAfterDiscount! / p.price) * 100) : 0;
-  const inCategories = (names: string[]) =>
-    all.filter((p) => names.includes(p.category?.name?.trim().toLowerCase()));
-  // Same-name variants count once in the preview
-  const top3 = (items: IProduct[]) => {
-    const seen = new Set<string>();
-    return items
-      .filter((p) => !seen.has(p.title) && !!seen.add(p.title))
-      .slice(0, 3)
-      .map(({ _id, title, imageCover }) => ({ _id, title, imageCover }));
-  };
-  const pick = (items: IProduct[], order: typeof newest): ICampaignPick => {
-    const sorted = [...items].sort(order);
-    return {
-      products: top3(sorted),
-      count: items.length,
-      categoryIds: [...new Set(items.map((p) => p.category?._id))],
-      maxOff: Math.max(0, ...items.map(off)),
-    };
-  };
-  return {
-    tech: pick(inCategories(["electronics"]), newest),
-    fits: pick(inCategories(["men's fashion", "women's fashion"]), newest),
-    steals: pick(all.filter(isOnSale), (a, b) => off(b) - off(a)),
-    essentials: pick(all, (a, b) => b.sold - a.sold),
-  };
-};
-
 // ===== Home product rows: Trending Now, New Arrivals, Handpicked For You =====
 export interface IHomeRails {
   trending: IProduct[];

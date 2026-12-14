@@ -394,3 +394,43 @@
     transform: translateY(-10px) scale(0.97);
   }
 }
+
+/* Price radar: one ring that grows and fades where the beam stopped */
+@keyframes radar-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* Magnetic compare: the card being pulled glows, the picked one fades */
+.magnet-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.magnet-hot {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 3px;
+  border-radius: 1rem;
+  scale: 1.03;
+  transition: scale 0.2s;
+}
+.magnet-from {
+  opacity: 0.45;
+}
+@keyframes duel-left {
+  from {
+    transform: translateX(-60%);
+    opacity: 0;
+  }
+}
+@keyframes duel-right {
+  from {
+    transform: translateX(60%);
+    opacity: 0;
+  }
+}

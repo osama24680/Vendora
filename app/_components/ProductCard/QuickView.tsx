@@ -7,6 +7,7 @@ import type { IProduct } from "@/interfaces";
 import { cn } from "@/lib/utils";
 import { AddButton } from "../AddButtonCart";
 import { AddButtonWishlist } from "../AddButtonWishlist";
+import DepthTilt from "./DepthTilt";
 
 // A product's essentials in a dialog over the page: photos, price, rating,
 // and Add to cart, without leaving the grid. Esc, the backdrop or
@@ -62,15 +63,21 @@ const QuickView = ({
         {/* Photos: the big one and its thumbnails */}
         <div className="bg-gray-50 p-4 sm:p-6">
           <div className="relative aspect-square">
-            <Image
-              key={photos[shown]}
-              src={photos[shown] ?? product.imageCover}
-              data-cart-image={product._id}
-              alt={product.title}
-              fill
-              sizes="(min-width: 768px) 28rem, 90vw"
-              className="object-contain mix-blend-multiply motion-safe:animate-[fitting-in_.25s_ease-out]"
-            />
+            <DepthTilt
+              productId={product._id}
+              src={product.imageCover}
+              active={open && (photos[shown] ?? product.imageCover) === product.imageCover}
+            >
+              <Image
+                key={photos[shown]}
+                src={photos[shown] ?? product.imageCover}
+                data-cart-image={product._id}
+                alt={product.title}
+                fill
+                sizes="(min-width: 768px) 28rem, 90vw"
+                className="object-contain mix-blend-multiply motion-safe:animate-[fitting-in_.25s_ease-out]"
+              />
+            </DepthTilt>
           </div>
           {photos.length > 1 && (
             <div className="mt-3 flex gap-2 overflow-x-auto p-1">

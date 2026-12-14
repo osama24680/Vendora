@@ -10,6 +10,7 @@ import CompareButton from "../Compare/CompareButton";
 import { toCompareItem } from "../Compare/compareItem";
 import { AddButton } from "../AddButtonCart";
 import TryOnButton from "../FittingRoom/TryOnButton";
+import PriceRadar from "./PriceRadar";
 import QuickView from "./QuickView";
 
 const actionClass =
@@ -40,7 +41,11 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
   return (
     <article className="group relative flex h-full flex-col rounded-3xl bg-white p-2 ring-1 ring-gray-200/70 transition-all duration-300 hover:shadow-lift hover:ring-gray-300 motion-safe:hover:-translate-y-1">
       <div className="relative overflow-hidden rounded-2xl bg-gray-50">
-        <Link href={href} className="relative block aspect-square">
+        <Link
+          href={href}
+          data-magnet={JSON.stringify(toCompareItem(product))}
+          className="relative block aspect-square pointer-fine:cursor-grab"
+        >
           <Image
             src={product.imageCover}
             data-cart-image={product._id}
@@ -65,9 +70,7 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
         </Link>
 
         {discount > 0 && (
-          <span className="absolute top-2.5 left-2.5 rounded-lg bg-primary-500 px-2 py-1 text-xs leading-none font-extrabold text-white shadow-sm shadow-primary-600/30 sm:text-[13px]">
-            -{discount}%
-          </span>
+          <PriceRadar discount={discount} className="absolute top-2.5 left-2.5" />
         )}
 
         <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">

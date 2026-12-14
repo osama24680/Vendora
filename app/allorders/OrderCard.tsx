@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { IOrder } from "@/services/actions/order.actions";
 import { cn } from "@/lib/utils";
+import DeliveryMap, { findCity } from "../_components/DeliveryMap/DeliveryMap";
 
 // Delivered → green, paid online (on its way) → blue, cash not delivered → amber
 const getStatus = (order: IOrder) => {
@@ -54,6 +55,7 @@ interface IProps {
 const OrderCard = ({ order, defaultOpen = false }: IProps) => {
   const [open, setOpen] = useState(defaultOpen);
   const status = getStatus(order);
+  const city = findCity(order.shippingAddress?.city);
   const items = order.cartItems;
   const itemsCount = items.reduce((sum, item) => sum + item.count, 0);
   const subtotal = order.totalOrderPrice - (order.shippingPrice ?? 0);
@@ -220,6 +222,15 @@ const OrderCard = ({ order, defaultOpen = false }: IProps) => {
                 </li>
               ))}
             </ul>
+
+            {/* Where the parcel is now, when we know the city on the map */}
+            {city && (
+              <DeliveryMap
+                initialCity={city.name}
+                progress={order.isDelivered ? 1 : 0.65}
+                className="mb-4"
+              />
+            )}
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl bg-white p-4 shadow-sm">

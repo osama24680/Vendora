@@ -7,6 +7,7 @@ import { getUserOrders } from "@/services/actions/order.actions";
 import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import OrderCard from "./OrderCard";
+import OrderStory from "../_components/OrderStory/OrderStory";
 
 export const metadata: Metadata = {
   title: "My Orders | Vendora",
@@ -54,6 +55,8 @@ const RenderDesign = async () => {
             Continue Shopping
           </Link>
         </div>
+
+        <OrderStory order={orders[0]} />
 
         {!count ? (
           <NoItems

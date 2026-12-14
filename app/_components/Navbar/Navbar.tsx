@@ -4,7 +4,6 @@ import {
   Heart,
   LayoutGrid,
   Package,
-  ShoppingBag,
 } from "lucide-react";
 import Logo from "../Logo/Logo";
 import CategoryMenu from "./CategoryMenu";
@@ -15,6 +14,8 @@ import NavDropdown from "./NavDropdown";
 import SearchBar from "./SearchBar";
 import WishlistCount from "./WishlistCount";
 import CartCount from "./CartCount";
+import CartBag from "./CartBag";
+import SwingBag from "./SwingBag";
 import OrdersCount from "./OrdersCount";
 import { Suspense } from "react";
 
@@ -109,7 +110,9 @@ const Navbar = () => {
             aria-label="Cart"
             className="group relative ml-1 flex size-11 items-center justify-center rounded-xl bg-gray-900 text-white shadow-lg shadow-gray-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-600 hover:shadow-primary-600/30 over-hero:bg-(--nav-accent) over-hero:text-(--nav-accent-ink) over-hero:shadow-black/20 over-hero:hover:bg-(--nav-accent)"
           >
-            <ShoppingBag className="size-5 transition-transform group-hover:-rotate-8" />
+            <Suspense fallback={<SwingBag />}>
+              <CartBag />
+            </Suspense>
             <Suspense fallback={null}>
               <CartCount />
             </Suspense>

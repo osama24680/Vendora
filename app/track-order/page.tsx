@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPinned, PackageCheck, PackageOpen, Truck } from "lucide-react";
 import InfoPage from "../_components/InfoPage/InfoPage";
+import DeliveryMap from "../_components/DeliveryMap/DeliveryMap";
 import { baseOpenGraph } from "../seo";
 
 const description =
@@ -46,6 +47,9 @@ export default function TrackOrderPage() {
           />
         </Link>
       </div>
+
+      <h2>How a parcel travels</h2>
+      <DeliveryMap />
 
       <h2>What each status means</h2>
       <ol className="not-prose relative grid gap-6 sm:grid-cols-4 sm:gap-4">

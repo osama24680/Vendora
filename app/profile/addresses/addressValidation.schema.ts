@@ -6,7 +6,7 @@ export const addressValidationSchema = zod.object({
     .trim()
     .min(2, "Give it a short name, e.g. Home or Work")
     .max(30, "Keep the name under 30 characters"),
-  city: zod.string().trim().min(2, "Enter your city"),
+  city: zod.string().trim().min(2, "Choose your governorate"),
   details: zod
     .string()
     .trim()

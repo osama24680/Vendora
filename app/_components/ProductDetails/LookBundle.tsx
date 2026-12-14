@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { addProductToCart } from "@/services/actions/cart.actions";
 import { cn } from "@/lib/utils";
 import { useCartDrawer } from "../CartDrawer/CartDrawerContext";
+import { announceCartAdd } from "../Navbar/SwingBag";
 
 export interface ILookItem {
   _id: string;
@@ -61,6 +62,7 @@ const LookBundle = ({ items }: { items: ILookItem[] }) => {
           `${added} ${added === 1 ? "item" : "items"} added to your cart` +
             (already ? ` (${already} already there)` : ""),
         );
+        announceCartAdd(added);
         drawer.open(chosen[0]._id);
       } else toast("These are already in your cart", { icon: "🛒" });
     } catch {

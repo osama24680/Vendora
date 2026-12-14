@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { GovernorateSelect } from "@/components/ui/governorate-select";
 import { cn } from "@/lib/utils";
 import { CheckoutSchemaType } from "@/types";
 import {
@@ -271,16 +272,15 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2">
                   <FieldLabel htmlFor={field.name} className={labelClass}>
-                    City <span className="text-red-500">*</span>
+                    Governorate <span className="text-red-500">*</span>
                   </FieldLabel>
                   <div className={inputWrapClass}>
                     <Building2 className={inputIconClass} aria-hidden="true" />
-                    <Input
+                    <GovernorateSelect
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
-                      placeholder="e.g. Cairo, Alexandria, Giza"
-                      autoComplete="address-level2"
+                      autoComplete="address-level1"
                       className={inputClass}
                     />
                   </div>

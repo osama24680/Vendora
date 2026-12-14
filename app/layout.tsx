@@ -6,6 +6,7 @@ import Footer from "./_components/Footer/Footer";
 import Navbar from "./_components/Navbar/Navbar";
 import AppToaster from "./_components/AppToaster/AppToaster";
 import CompareBar from "./_components/Compare/CompareBar";
+import MagnetCompare from "./_components/Compare/MagnetCompare";
 import CartDrawer from "./_components/CartDrawer/CartDrawer";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <CompareBar />
           </Suspense>
+          <MagnetCompare />
           <CartDrawer />
           <FittingRoom />
           <AppToaster />
